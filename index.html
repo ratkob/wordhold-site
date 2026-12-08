@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="apple-itunes-app" content="app-id=6828538512">
   <title>Wordhold: learn the words from your own books</title>
-  <meta name="description" content="Wordhold is an iPhone app for readers. Snap your Kobo or Kindle word list to bring in your words in seconds, or a page of your book to learn a word in the sentence where you met it.">
+  <meta name="description" content="Wordhold is an app for readers, on iPhone and Android. Start from a book you love, snap your Kobo or Kindle word list, or a page of your own book, and learn each word in the sentence where you met it.">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="home.css">
   <script src="home.js" defer></script>
@@ -32,15 +32,19 @@
   <main id="main">
     <section class="hero wrap wrap-wide" aria-labelledby="hero-title">
       <div class="hero-text">
-        <p class="callno">An iPhone app for readers</p>
-        <h1 id="hero-title">Learn the words from your <span class="inked">own books</span></h1>
-        <p class="lede">Snap the word list on your Kobo or Kindle to bring in your words in seconds, or a page of your book to keep a word with the sentence where you met it. Wordhold brings each word back a few cards a day until it’s yours.</p>
-        <p class="status"><strong><a href="https://apps.apple.com/app/id6828538512">Get Wordhold on the App Store</a>.</strong> Free during the launch, with every feature.</p>
+        <p class="callno">For readers, on iPhone and Android</p>
+        <h1 id="hero-title">Every word you read, <span class="inked">kept</span></h1>
+        <p class="lede">Start from a book you love, snap the word list on your Kobo or Kindle, or photograph a page of your own book. Wordhold keeps each word with the sentence where you met it, and brings it back a few cards a day until it’s yours.</p>
+        <ul class="get" aria-label="Get Wordhold">
+          <li><a class="btn btn-ink" href="https://apps.apple.com/app/id6828538512">Get it on the App Store</a></li>
+          <li><a class="btn btn-card" href="https://play.google.com/store/apps/details?id=com.ratko.wordhold">Get it on Google Play</a></li>
+        </ul>
+        <p class="status">No sign-up and no level test. Your first week has everything; after it, keep learning 12 words for free, or try the plan free for 7 days. <a href="#plan">What’s free</a></p>
         <ul class="facts" aria-label="In short">
           <li>No account</li>
           <li>No ads</li>
-          <li>Photos read on your iPhone</li>
-          <li>Your words in your own iCloud</li>
+          <li>Photos read on your phone</li>
+          <li>Your words always yours to export</li>
         </ul>
       </div>
 
@@ -50,7 +54,7 @@
           <ol class="try-steps" aria-label="Steps">
             <li data-step="1" aria-current="step">Tap a word</li>
             <li data-step="2">Keep it</li>
-            <li data-step="3">Recall it</li>
+            <li data-step="3">Answer the card</li>
           </ol>
         </div>
 
@@ -72,27 +76,21 @@
           </div>
         </div>
 
-        <!-- Step 3: the recall card, as the app shows it a few days later -->
-        <div class="try-card" data-panel="card" hidden tabindex="-1" role="group" aria-labelledby="card-word">
+        <!-- Step 3: the review card, as the app shows it a few days later -->
+        <div class="try-card" data-panel="card" hidden tabindex="-1" role="group" aria-labelledby="card-question">
           <p class="running-head">The Great Gatsby</p>
           <div class="ribbon" data-ribbon hidden><span data-f="ribbon"></span></div>
-          <p class="card-word" id="card-word" data-f="word"></p>
           <p class="card-sentence" data-f="sentence"></p>
           <div data-front>
-            <p class="small">Do you remember what it means here?</p>
-            <div class="actions">
-              <button type="button" class="btn btn-ink" data-act="reveal">Show meaning</button>
-            </div>
+            <p class="card-question" id="card-question">Here, <em data-f="question"></em> means</p>
+            <div class="answers" data-answers></div>
+            <p class="unsure"><button type="button" class="textlink" data-act="unsure">I’m not sure</button></p>
           </div>
           <div data-back hidden>
+            <p class="feedback" data-feedback tabindex="-1"></p>
+            <p class="small" data-when></p>
             <p class="asterism" aria-hidden="true">⁂</p>
-            <p class="meaning" data-f="meaning" data-reveal-focus tabindex="-1"></p>
             <p class="second"><em data-f="example"></em> <span class="credit" data-f="exampleCredit"></span></p>
-            <div class="actions" data-grade>
-              <button type="button" class="btn btn-card" data-act="again">Didn’t know</button>
-              <button type="button" class="btn btn-ink" data-act="good">Knew it</button>
-            </div>
-            <p class="small" data-after hidden tabindex="-1"></p>
           </div>
           <p class="try-reset"><button type="button" class="textlink" data-act="reset">Try another word</button></p>
         </div>
@@ -103,32 +101,39 @@
     <section class="band" aria-labelledby="ways-title">
       <div class="wrap wrap-wide ways">
         <div class="ways-text">
-          <h2 id="ways-title">Three ways to get your words in</h2>
-          <p>Most e-readers quietly keep a list of every word you looked up. Wordhold reads that list from a photo, so there’s nothing to plug in or export.</p>
+          <h2 id="ways-title">Four ways to get your words in</h2>
+          <p>Most e-readers quietly keep a list of every word you looked up. Wordhold reads that list from a photo, so there’s nothing to plug in or export. No words yet? Start from a book.</p>
           <ol class="ways-list">
             <li>
               <span class="num" aria-hidden="true">01</span>
               <div>
-                <h3>Kobo: My Words</h3>
-                <p>Open My Words on your Kobo and photograph the list, page by page. Wordhold reads it on your iPhone and asks you to check it. <a href="guides/kobo-my-words/">How to switch on My Words</a></p>
+                <h3>Start from a book</h3>
+                <p>Pick one of six books, from <em>Pride and Prejudice</em> and <em>Dracula</em> to <em>Project Hail Mary</em>, and its words are on your shelf in one tap, each with a sentence. Your first review starts straight away.</p>
               </div>
             </li>
             <li>
               <span class="num" aria-hidden="true">02</span>
+              <div>
+                <h3>Kobo: My Words</h3>
+                <p>Open My Words on your Kobo and photograph the list, page by page. Wordhold reads it on your phone and asks you to check it. <a href="guides/kobo-my-words/">How to switch on My Words</a></p>
+              </div>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">03</span>
               <div>
                 <h3>Kindle: Vocabulary Builder</h3>
                 <p>Photograph your Vocabulary Builder list the same way. <a href="guides/kindle-vocabulary-builder/">Where Kindle keeps your words</a></p>
               </div>
             </li>
             <li>
-              <span class="num" aria-hidden="true">03</span>
+              <span class="num" aria-hidden="true">04</span>
               <div>
                 <h3>A paper book</h3>
-                <p>Snap the page and tap the word you want. Its sentence comes with it.</p>
+                <p>Snap the page and tap the word you want. Its sentence comes with it. Saved a word without one? Add its sentence later from a photo, or type it.</p>
               </div>
             </li>
           </ol>
-          <p class="small">Or type a word, share text from another app, or ask Siri: “Add a word to Wordhold”. Photos are read on your iPhone and never uploaded.</p>
+          <p class="small">Or type a word, share text from another app, or import a list. On iPhone, ask Siri: “Add a word to Wordhold”; on Android, long-press the app icon or use the Quick Settings tile. Photos are read on your phone and never uploaded.</p>
         </div>
         <figure class="ways-photo">
           <img src="guides/kobo-my-words/photo-3.jpg" alt="A Kobo's Activity screen on the My Words tab: two columns of saved words such as ditherers, ashen, paragon and exulting." width="850" height="1000" loading="lazy" decoding="async">
@@ -137,14 +142,58 @@
       </div>
     </section>
 
+    <section class="wrap wrap-wide screens" aria-labelledby="screens-title">
+      <h2 id="screens-title">A reading nook in your pocket</h2>
+      <p class="screens-intro">Wordhold 1.3 is a quiet place for words: cloth books on an oak shelf, a printed page with a ribbon, a library slip with date stamps. Morning light by day, lamplight at night.</p>
+      <ul class="shots">
+        <li>
+          <figure>
+            <img src="images/screens/pick-a-book.jpg" alt="Pick a book: two oak shelves of cloth books, New and Classics, with Pride and Prejudice chosen and a Start button." width="600" height="1304" loading="lazy" decoding="async">
+            <figcaption><strong>Pick a book.</strong> Six books to start from, no words of your own needed.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="images/screens/review-card.jpg" alt="The review card: a printed page with a ribbon, a sentence from the book, the question what the word means here, and three answers." width="600" height="1304" loading="lazy" decoding="async">
+            <figcaption><strong>The review card.</strong> A sentence on every card and three fair answers.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="images/screens/today.jpg" alt="Today: the number of cards due and about how long they take, a Start review button, the week's days and a quote from one of your books." width="600" height="1304" loading="lazy" decoding="async">
+            <figcaption><strong>Today.</strong> How many cards, about how long, and a line from your book.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="images/screens/discover.jpg" alt="Discover: engraved plates for topics such as Feelings, Body and medicine, and People and roles, each with its number of words." width="600" height="1304" loading="lazy" decoding="async">
+            <figcaption><strong>Discover.</strong> A plate for every topic, words from great books.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="images/screens/practice.jpg" alt="Practice: the words due now with a Start review button, the words missed this week, and practising one book." width="600" height="1304" loading="lazy" decoding="async">
+            <figcaption><strong>Practice.</strong> What’s due, what you missed, and every game.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="images/screens/tonight.jpg" alt="Today at night in lamplight: a dark page warmed by a lamp, with the cards left before lights out." width="600" height="1304" loading="lazy" decoding="async">
+            <figcaption><strong>Tonight.</strong> After eight, Today turns to lamplight.</figcaption>
+          </figure>
+        </li>
+      </ul>
+      <p class="small">Screens from the iPhone app. Wordhold for Android has the same screens and words.</p>
+    </section>
+
     <section class="wrap wrap-wide features" aria-labelledby="features-title">
       <h2 id="features-title">What’s in the app</h2>
       <div class="bento">
         <article class="tile tile-methods">
           <h3>Over 12 ways to practise</h3>
-          <p>Review comes first: the word, in your sentence when you’ve saved one, a moment to remember, then the meaning. The Practice tab holds every other game, in four groups. A game opens once a word is ready for it, and the tab shows what opens each one.</p>
+          <p>Review comes first: your sentence, the question “Here, this word means…”, and three answers to choose from. Not sure? Say so, and the word comes round again without a guess. The Practice tab holds every other game, in four groups. A game opens once a word is ready for it.</p>
           <ol class="methods">
-            <li><span>Review</span><span class="small">see it, remember it, check</span></li>
+            <li><span>Review</span><span class="small">your sentence, three answers</span></li>
             <li><span>Recognise</span><span class="small">Pick the meaning, Listen and pick, Match, Which meaning?, Find its shelf</span></li>
             <li><span>Recall</span><span class="small">Back to the book, Under the painting, Swap it, Opposites</span></li>
             <li><span>Spell</span><span class="small">Spelling, Listen and spell</span></li>
@@ -153,11 +202,11 @@
         </article>
         <article class="tile tile-fsrs">
           <h3>Spaced repetition</h3>
-          <p>FSRS, a modern scheduler, brings each word back when it’s due. The red ribbon on the card tells you when.</p>
+          <p>FSRS, a modern scheduler, brings each word back when it’s due: sooner if you missed it, later as it sticks. The date stamp tells you when.</p>
         </article>
         <article class="tile tile-sense">
           <h3>The meaning your sentence uses</h3>
-          <p>On iPhones with Apple Intelligence, the phone’s own model reads your sentence, when you’ve saved one, and picks the right meaning from the dictionary. Nothing is sent anywhere, and you can always pick another.</p>
+          <p>On iPhones with Apple Intelligence, the phone’s own model reads your sentence and picks the right meaning from the dictionary. Nothing is sent anywhere, and you can always pick another.</p>
         </article>
         <article class="tile tile-dict">
           <h3>A dictionary that lives in the app</h3>
@@ -165,14 +214,14 @@
         </article>
         <article class="tile tile-yours">
           <h3>Your words, always yours</h3>
-          <p>No account. Your words are kept on your iPhone and in your own iCloud, so a new iPhone gets them too. Export them to a spreadsheet or an Anki deck any time.</p>
+          <p>No account. On iPhone your words are kept in your own iCloud; on Android, in your phone’s Google backup. Export them to a spreadsheet or an Anki deck any time, free, on any plan.</p>
         </article>
       </div>
       <ul class="index-list">
-        <li><strong>Book by book.</strong> See the words each book gave you.</li>
-        <li><strong>On your lock screen.</strong> A word from your books every time you glance at your phone, and on your home screen too.</li>
-        <li><strong>Streaks without the guilt.</strong> Daily and weekly streaks, with freezes for busy days, and a gentle reminder at the time you usually read.</li>
-        <li><strong>Siri and sharing.</strong> Save a word without opening the app.</li>
+        <li><strong>Discover.</strong> Browse topic plates, follow the ones you like and keep words from great books.</li>
+        <li><strong>Widgets.</strong> A word from your books on your home screen, and on iPhone on your lock screen too.</li>
+        <li><strong>Habits without the guilt.</strong> A week of days, gentle streaks with freezes, and one reminder a day at the time you choose.</li>
+        <li><strong>Share and save.</strong> Save a word from any app’s Share menu, and share a word as a card.</li>
       </ul>
     </section>
 
@@ -180,7 +229,7 @@
       <div class="wrap wrap-wide themes">
         <div class="themes-text">
           <h2 id="themes-title">Pick the page you read on</h2>
-          <p>Every screen in Wordhold sits on its theme: plain paper that follows your phone’s light or dark mode, Night, Sepia, or one of twelve public-domain paintings under a cover dark enough to read on.</p>
+          <p>Every screen in Wordhold sits on its theme: warm paper that follows your phone’s light or dark mode, Night, Sepia, or one of twelve public-domain paintings under a cover dark enough to read on.</p>
           <fieldset class="theme-pick">
             <legend class="label">Theme</legend>
             <label><input type="radio" name="theme" value="paper" checked> Paper</label>
@@ -205,12 +254,31 @@
       </div>
     </section>
 
+    <section class="wrap wrap-wide plan" id="plan" aria-labelledby="plan-title">
+      <h2 id="plan-title">What’s free, and what the plan adds</h2>
+      <div class="plans">
+        <article class="plan-card">
+          <h3>Your first week</h3>
+          <p>Everything, from the day you first open Wordhold. No sign-up, no card details.</p>
+        </article>
+        <article class="plan-card">
+          <h3>Free, for good</h3>
+          <p>12 words in review and in the games, your own words first. Bringing words in, seeing them, exporting them and the daily reminder are always free, and no word is ever hidden or deleted.</p>
+        </article>
+        <article class="plan-card plan-card-pro">
+          <h3>The plan</h3>
+          <p>Every word you save, kept and reviewed; every book in Discover; timed rounds, the reading path, widgets and themes. <strong>$29.99 a year</strong> with 7 days free, or <strong>$4.99 a month</strong>. Cancel anytime. Your words stay yours either way.</p>
+        </article>
+      </div>
+      <p class="small">US prices; the App Store and Google Play show the price where you live. <strong>Early readers:</strong> if you opened Wordhold before version 1.3, everything stays free for you, for good.</p>
+    </section>
+
     <section class="wrap wrap-wide more" aria-labelledby="more-title">
       <h2 id="more-title">Read more</h2>
       <ul class="index">
         <li><a href="science/"><strong>The science</strong><span>The studies behind spaced repetition, active recall and learning words in context, and what we don’t claim.</span></a></li>
         <li><a href="guides/"><strong>Guides</strong><span>Find the word list your Kindle or Kobo already keeps, with or without Wordhold.</span></a></li>
-        <li><a href="support/"><strong>Support</strong><span>Questions, sync, exporting and how to reach us.</span></a></li>
+        <li><a href="support/"><strong>Support</strong><span>Questions, backup, exporting, plans and how to reach us.</span></a></li>
         <li><a href="privacy/"><strong>Privacy policy</strong><span>No accounts, no ads, no data sold. What leaves your phone and why.</span></a></li>
         <li><a href="attribution/"><strong>Sources and licences</strong><span>The dictionary, word lists, paintings and fonts the app is built on.</span></a></li>
       </ul>
@@ -219,9 +287,9 @@
 
   <footer class="site-footer">
     <div class="wrap wrap-wide">
-      <p>Wordhold is an iPhone app that teaches you the words you looked up in your own books. <a href="https://apps.apple.com/app/id6828538512">Get it on the App Store</a>.</p>
-      <p>The passage on this page is from <em>The Great Gatsby</em> (1925, public domain); meanings are from Open English WordNet (CC BY 4.0).</p>
-      <p>Not affiliated with Amazon or Rakuten Kobo. Kindle is a trademark of Amazon.com, Inc. Kobo is a trademark of Rakuten Kobo Inc.</p>
+      <p>Wordhold is an app for iPhone and Android that teaches you the words you looked up in your own books. <a href="https://apps.apple.com/app/id6828538512">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.ratko.wordhold">Google Play</a>.</p>
+      <p>The passage on this page is from <em>The Great Gatsby</em> (1925, public domain); meanings are from Open English WordNet (CC BY 4.0). Book titles are named to describe the app’s starter books; Wordhold is not affiliated with their authors or publishers.</p>
+      <p>Not affiliated with Amazon or Rakuten Kobo. Kindle is a trademark of Amazon.com, Inc. Kobo is a trademark of Rakuten Kobo Inc. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
       <p><a href="privacy/">Privacy</a> · <a href="terms/">Terms</a> · <a href="delete-data/">Delete my data</a> · <a href="support/">Support</a> · <a href="attribution/">Sources and licences</a></p>
     </div>
   </footer>

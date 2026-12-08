@@ -36,6 +36,13 @@
     }
   };
 
+  var WRONG = {
+    sturdy: ["supercilious", "dominance"],
+    supercilious: ["sturdy", "dominance"],
+    arrogant: ["sturdy", "dominance"],
+    dominance: ["sturdy", "arrogant"]
+  };
+
   var tryBox = document.getElementById("try");
   if (tryBox) setUpTry(tryBox);
   var picker = document.querySelector(".theme-pick");
@@ -99,35 +106,29 @@
       if (act === "keep" && d) {
         page.hidden = true;
         card.hidden = false;
-        fill(card, { word: current, meaning: d.meaning, example: "“" + d.example + "”", exampleCredit: d.exampleCredit });
+        fill(card, { question: current, example: "“" + d.example + "”", exampleCredit: d.exampleCredit });
         setSentence(card.querySelector('[data-f="sentence"]'), current);
+        setAnswers(current);
         card.querySelector("[data-front]").hidden = false;
         card.querySelector("[data-back]").hidden = true;
-        card.querySelector("[data-grade]").hidden = false;
-        card.querySelector("[data-after]").hidden = true;
         card.querySelector("[data-ribbon]").hidden = true;
         step(3);
         card.focus({ preventScroll: true });
-        say("Kept " + current + ", with its sentence. A few days later, the card asks you to remember it.");
-      } else if (act === "reveal") {
+        say("Kept " + current + ", with its sentence. A few days later, the card asks what it means there.");
+      } else if ((act === "answer" || act === "unsure") && d) {
+        // As the app's 1.3 review card: three answers, or "I'm not sure", which counts as a miss without a guess.
+        var right = act === "answer" && actor.getAttribute("data-word") === current;
+        var ribbon = card.querySelector("[data-ribbon]");
+        var feedback = card.querySelector("[data-feedback]");
+        feedback.textContent = right ? "Right. " + capital(d.meaning) + "." : "It means “" + d.meaning + "”.";
+        card.querySelector("[data-when]").textContent = right ? "Back tomorrow, then in three days." : "It comes round again in a moment.";
+        ribbon.querySelector("[data-f]").textContent = right ? "Next due tomorrow" : "Again this round";
+        ribbon.hidden = false;
         card.querySelector("[data-front]").hidden = true;
         card.querySelector("[data-back]").hidden = false;
-        // The focused button just hid: move focus to the meaning it revealed.
-        card.querySelector("[data-reveal-focus]").focus();
-      } else if (act === "good" || act === "again") {
-        var ribbon = card.querySelector("[data-ribbon]");
-        var after = card.querySelector("[data-after]");
-        var good = act === "good";
-        ribbon.querySelector("[data-f]").textContent = good ? "Next due in 2 days" : "Back later in this round";
-        after.textContent = good
-          ? "Each time you know it, the gap grows. The app works the days out from how you answer."
-          : "No harm done: the card comes back before the round ends, then again soon.";
-        ribbon.hidden = false;
-        after.hidden = false;
-        card.querySelector("[data-grade]").hidden = true;
-        // The grade buttons just hid: move focus to the result; the ribbon's text is announced with it.
-        after.focus();
-        say(good ? "Next due in 2 days." : "Back later in this round.");
+        // The answers just hid: move focus to the feedback; the ribbon's text is announced with it.
+        feedback.focus();
+        say(right ? "Right. Next due tomorrow." : "It comes round again in a moment.");
       } else if (act === "reset") {
         card.hidden = true;
         page.hidden = false;
@@ -139,6 +140,29 @@
         if (first) first.focus();
       }
     });
+
+    // Three answers, as the app's review card shows them: the meaning the sentence uses and two
+    // others from the same page, in an order that changes from word to word.
+    function setAnswers(word) {
+      var box = card.querySelector("[data-answers]");
+      box.textContent = "";
+      var all = Object.keys(WORDS);
+      // Wrong answers are other words' meanings, never one close to the right one (supercilious and arrogant).
+      var keys = [word].concat(WRONG[word]);
+      var turn = all.indexOf(word) % 3;
+      keys = keys.slice(turn).concat(keys.slice(0, turn));
+      keys.forEach(function (k) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "answer";
+        b.setAttribute("data-act", "answer");
+        b.setAttribute("data-word", k);
+        b.textContent = capital(WORDS[k].meaning);
+        box.appendChild(b);
+      });
+    }
+
+    function capital(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
 
     // The reader's sentence on the card, with the word set in bold, as the app sets it.
     function setSentence(el, word) {

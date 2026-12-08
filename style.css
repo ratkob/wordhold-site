@@ -1,35 +1,35 @@
-/* Wordhold site. Catalogue-card style from plan section 12:
-   e-ink grey paper, card stock, blue-black ink, bookcloth green.
-   Colours match the app's asset catalogue (Paper, Card, Ink, AccentColor). */
+/* Wordhold site. The 1.3 look, "The reading nook" (docs/plan/1.3-journey/design.md):
+   warm paper, card stock, brown-black ink and one accent, the ribbon red.
+   Light colours are the app's Paper theme; dark ones its Night theme. */
 
 :root {
-  --paper: #e8e7e3;
-  --card: #fbf9f3;
-  --ink: #1c2434;
-  --ink-soft: #4a5263;
-  --rule: #c9c6bd;
-  --rule-red: #b5544a;
-  --cloth: #2f5e44;
+  --paper: #f1e9db;
+  --card: #fbf5e9;
+  --ink: #2b2622;
+  --ink-soft: #6a6158;
+  --rule: #d3c7b3;
+  --rule-red: #9c3b2b;
+  --cloth: #9c3b2b;
   --ribbon: #9c3b2b;
-  --on-ribbon: #fbf9f3;
-  --ink-btn: #1c2434;
-  --on-ink-btn: #fbf9f3;
+  --on-ribbon: #fff6e6;
+  --ink-btn: #9c3b2b;
+  --on-ink-btn: #fff6e6;
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #1c1c1b;
-    --card: #2c2c2a;
-    --ink: #e6e7ea;
-    --ink-soft: #b4b7bf;
-    --rule: #4a4a46;
-    --rule-red: #d98378;
-    --cloth: #78b08c;
-    --ribbon: #e58a75;
-    --on-ribbon: #1c1c1b;
-    --ink-btn: #e6e7ea;
-    --on-ink-btn: #1c1c1b;
+    --paper: #1d1a17;
+    --card: #2f2923;
+    --ink: #ece4d8;
+    --ink-soft: #bfb5a6;
+    --rule: #4a4239;
+    --rule-red: #e58a75;
+    --cloth: #e58a75;
+    --ribbon: #b4503e;
+    --on-ribbon: #fff6e6;
+    --ink-btn: #b4503e;
+    --on-ink-btn: #fff6e6;
   }
 }
 
