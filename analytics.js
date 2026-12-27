@@ -44,8 +44,8 @@
     window.gtag = gtag;
     gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
     gtag("consent", "update", { analytics_storage: "granted" });
-    gtag("js", new Date());
-    gtag("config", id, {
+    // "set", not the settings of "config": Google's tag starts by itself and ignores those (seen 27 Dec 2026).
+    gtag("set", {
       cookie_prefix: PREFIX,
       cookie_domain: location.hostname, // not shared with ratko.biz and the other apps' sites
       cookie_expires: MONTHS_13,
@@ -53,6 +53,8 @@
       allow_google_signals: false,
       allow_ad_personalization_signals: false
     });
+    gtag("js", new Date());
+    gtag("config", id);
     var script = document.createElement("script");
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
