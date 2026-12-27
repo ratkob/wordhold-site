@@ -114,7 +114,7 @@
         card.querySelector("[data-ribbon]").hidden = true;
         step(3);
         card.focus({ preventScroll: true });
-        say("Kept " + current + ", with its sentence. A few days later, the card asks what it means there.");
+        say("Kept " + current + ". A few days later, the card asks what it means.");
       } else if ((act === "answer" || act === "unsure") && d) {
         // As the app's 1.3 review card: three answers, or "I'm not sure", which counts as a miss without a guess.
         var right = act === "answer" && actor.getAttribute("data-word") === current;
